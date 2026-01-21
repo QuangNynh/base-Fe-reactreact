@@ -1,0 +1,5 @@
+export const PREMISSIONS = {
+  USER: 'USER',
+  ADMIN: 'ADMIN',
+  MODERATOR: 'MODERATOR'
+}
