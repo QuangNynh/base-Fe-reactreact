@@ -1,4 +1,4 @@
-export const PREMISSIONS = {
+export const PERMISSIONS = {
   USER: 'USER',
   ADMIN: 'ADMIN',
   MODERATOR: 'MODERATOR'

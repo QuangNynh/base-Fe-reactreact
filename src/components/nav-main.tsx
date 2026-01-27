@@ -1,56 +1,84 @@
-import { IconCirclePlusFilled, IconMail, type Icon } from '@tabler/icons-react'
+import { ChevronRight } from 'lucide-react'
 
-import { Button } from '@/components/ui/button'
 import {
   SidebarGroup,
-  SidebarGroupContent,
   SidebarMenu,
   SidebarMenuButton,
-  SidebarMenuItem
+  SidebarMenuItem,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem
 } from '@/components/ui/sidebar'
+import React from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './ui/collapsible'
+import type { MenuItem } from '@/router/menu'
+import { useTranslation } from 'react-i18next'
+export function NavMain({ projects }: { projects: MenuItem[] }) {
+  const navigate = useNavigate()
+  const location = useLocation()
+  const { t } = useTranslation()
+  const path = location.pathname === '/' ? '/home' : location.pathname
 
-export function NavMain({
-  items
-}: {
-  items: {
-    title: string
-    url: string
-    icon?: Icon
-  }[]
-}) {
   return (
     <SidebarGroup>
-      <SidebarGroupContent className='flex flex-col gap-2'>
-        <SidebarMenu>
-          <SidebarMenuItem className='flex items-center gap-2'>
-            <SidebarMenuButton
-              tooltip='Quick Create'
-              className='bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground active:bg-primary/90 active:text-primary-foreground min-w-8 duration-200 ease-linear'
-            >
-              <IconCirclePlusFilled />
-              <span>Quick Create</span>
-            </SidebarMenuButton>
-            <Button
-              size='icon'
-              className='size-8 group-data-[collapsible=icon]:opacity-0'
-              variant='outline'
-            >
-              <IconMail />
-              <span className='sr-only'>Inbox</span>
-            </Button>
-          </SidebarMenuItem>
-        </SidebarMenu>
-        <SidebarMenu>
-          {items.map((item) => (
-            <SidebarMenuItem key={item.title}>
-              <SidebarMenuButton tooltip={item.title}>
-                {item.icon && <item.icon />}
-                <span>{item.title}</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          ))}
-        </SidebarMenu>
-      </SidebarGroupContent>
+      <SidebarMenu>
+        {projects.map((item, index) => (
+          <React.Fragment key={index}>
+            {item.items ? (
+              <Collapsible
+                asChild
+                defaultOpen={item.items.some((subItem) => path === subItem.url)}
+                className='group/collapsible'
+              >
+                <SidebarMenuItem>
+                  <CollapsibleTrigger asChild>
+                    <SidebarMenuButton
+                      tooltip={t(item.name)}
+                      className='py-5 data-[active=true]:bg-primary data-[active=true]:text-primary-foreground cursor-pointer'
+                      isActive={path === item.url}
+                    >
+                      {item.icon && <item.icon />}
+                      <span className='font-medium'>{t(item.name)}</span>
+                      <ChevronRight className='ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90' />
+                    </SidebarMenuButton>
+                  </CollapsibleTrigger>
+                  <CollapsibleContent>
+                    <SidebarMenuSub>
+                      {item.items.map((subItem) => (
+                        <SidebarMenuSubItem key={subItem.name}>
+                          <SidebarMenuSubButton
+                            asChild
+                            className='py-4 data-[active=true]:bg-primary data-[active=true]:text-primary-foreground cursor-pointer'
+                            isActive={path === subItem.url}
+                            onClick={() => navigate(subItem?.url || '/')}
+                          >
+                            <span>{t(subItem.name)}</span>
+                          </SidebarMenuSubButton>
+                        </SidebarMenuSubItem>
+                      ))}
+                    </SidebarMenuSub>
+                  </CollapsibleContent>
+                </SidebarMenuItem>
+              </Collapsible>
+            ) : (
+              <SidebarMenuItem key={index} className='py-0'>
+                <SidebarMenuButton
+                  asChild
+                  onClick={() => navigate(item?.url || '/')}
+                  className={path === item.url ? 'bg-highlight text-highlight-foreground' : ''}
+                  isActive={path === item.url}
+                >
+                  <div className='flex items-center cursor-pointer py-6 font-medium  '>
+                    {item.icon && <item.icon />}
+                    <span>{t(item.name)}</span>
+                  </div>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            )}
+          </React.Fragment>
+        ))}
+      </SidebarMenu>
     </SidebarGroup>
   )
 }

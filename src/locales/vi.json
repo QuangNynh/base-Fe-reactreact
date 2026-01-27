@@ -1,0 +1,17 @@
+{
+    "common": {
+        "menu": "Danh mục",
+        "system": "Hệ thống",
+        "reportType": "Loại báo cáo",
+        "report": "Báo cáo",
+        "functionManagement": "Quản lý chức năng",
+        "roleManagement": "Quản lý vai trò",
+        "userManagement": "Quản lý người dùng",
+        "agencyManagement": "Quản lý cơ quan đơn vị",
+        "logMonitorManagement": "Quản lý logging hệ thống"
+    },
+    "language": {
+        "vi": "Tiếng Việt",
+        "en": "English"
+    }
+}

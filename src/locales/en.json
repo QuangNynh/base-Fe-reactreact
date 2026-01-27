@@ -1,0 +1,17 @@
+{
+    "common": {
+        "menu": "Menu",
+        "system": "System",
+        "reportType": "Report Type",
+        "report": "Report",
+        "functionManagement": "Function Management",
+        "roleManagement": "Role Management",
+        "userManagement": "User Management",
+        "agencyManagement": "Agency Management",
+        "logMonitorManagement": "System Log Management"
+    },
+    "language": {
+        "vi": "Vietnamese",
+        "en": "English"
+    }
+}

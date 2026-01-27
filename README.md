@@ -73,6 +73,10 @@ export default defineConfig([
 ```
 
 ```
+
+```
+
+```
 react-shadcn
 ├─ .prettierignore
 ├─ .prettierrc
@@ -92,12 +96,9 @@ react-shadcn
 │  │  └─ react.svg
 │  ├─ components
 │  │  ├─ app-sidebar.tsx
-│  │  ├─ chart-area-interactive.tsx
 │  │  ├─ common
 │  │  ├─ data-table.tsx
-│  │  ├─ nav-documents.tsx
 │  │  ├─ nav-main.tsx
-│  │  ├─ nav-secondary.tsx
 │  │  ├─ nav-user.tsx
 │  │  ├─ pages
 │  │  ├─ section-cards.tsx
@@ -110,6 +111,7 @@ react-shadcn
 │  │     ├─ card.tsx
 │  │     ├─ chart.tsx
 │  │     ├─ checkbox.tsx
+│  │     ├─ collapsible.tsx
 │  │     ├─ drawer.tsx
 │  │     ├─ dropdown-menu.tsx
 │  │     ├─ input.tsx
@@ -126,18 +128,25 @@ react-shadcn
 │  │     ├─ toggle.tsx
 │  │     └─ tooltip.tsx
 │  ├─ config
+│  │  └─ axios.ts
 │  ├─ constants
-│  │  └─ premissions.ts
+│  │  └─ permissions.ts
 │  ├─ hooks
 │  │  ├─ use-mobile.ts
 │  │  └─ useDebounce.ts
 │  ├─ index.css
 │  ├─ layout
+│  │  └─ DefaultLayout.tsx
 │  ├─ lib
+│  │  ├─ token.ts
 │  │  └─ utils.ts
 │  ├─ main.tsx
 │  ├─ pages
+│  │  └─ home.tsx
 │  ├─ router
+│  │  ├─ index.tsx
+│  │  ├─ menu.tsx
+│  │  └─ protected-route.tsx
 │  ├─ schemas
 │  ├─ serivces
 │  ├─ store
@@ -146,6 +155,7 @@ react-shadcn
 ├─ tsconfig.app.json
 ├─ tsconfig.json
 ├─ tsconfig.node.json
-└─ vite.config.ts
+├─ vite.config.ts
+└─ yarn.lock
 
 ```
