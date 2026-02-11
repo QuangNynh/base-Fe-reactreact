@@ -1,9 +1,9 @@
+import { PERMISSIONS } from '@/constants/permissions'
 import DefaultLayout from '@/layout/DefaultLayout'
-import Home from '@/pages/home'
+import UserManagement from '@/pages/user-management'
+import YouTubeTranscript from '@/pages/youtube-transcript'
 import { Navigate, Outlet } from 'react-router-dom'
 import ProtectedRoute from './protected-route'
-import { PERMISSIONS } from '@/constants/permissions'
-import UserManagement from '@/pages/user-management'
 
 export const routers = [
   {
@@ -16,13 +16,13 @@ export const routers = [
       {
         path: '/',
         index: true,
-        element: <Home />
+        element: <YouTubeTranscript />
       },
       {
         path: 'home',
         element: (
           <ProtectedRoute roles={[PERMISSIONS.ADMIN]}>
-            <Home />
+            <YouTubeTranscript />
           </ProtectedRoute>
         )
       },

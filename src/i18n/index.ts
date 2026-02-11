@@ -15,12 +15,14 @@ i18n
       vi: {
         translation: viCommon
       },
+      
       en: {
         translation: enCommon
       }
     },
 
     fallbackLng: 'vi',
+    load: 'languageOnly',
 
     supportedLngs: ['vi', 'en'],
     nonExplicitSupportedLngs: true,
@@ -32,7 +34,8 @@ i18n
     detection: {
       order: ['localStorage', 'navigator'],
       lookupLocalStorage: LANG_STORAGE_KEY,
-      caches: ['localStorage']
+      caches: ['localStorage'],
+      convertDetectedLanguage: (lng: string) => lng.split('-')[0]
     }
   })
 
